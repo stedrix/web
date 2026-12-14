@@ -163,11 +163,11 @@
     document.getElementById('sim-count').textContent = names.length + (names.length === 1 ? ' módulo' : ' módulos');
     document.getElementById('sim-users-v').textContent = state.users === 500 ? '500+' : state.users;
     document.getElementById('sim-plan').textContent = planName();
-    document.querySelectorAll('[data-per]').forEach(function (s) { s.textContent = state.pago === 'anual' ? 'pago anual · 2 meses gratis' : 'renta mensual · sin contrato largo'; });
+    document.querySelectorAll('[data-per]').forEach(function (s) { s.textContent = state.pago === 'anual' ? 'pago anual · 10% de descuento' : 'renta mensual · sin contrato largo'; });
     document.querySelectorAll('.plan').forEach(function (p) { p.classList.toggle('chosen', p.dataset.plan === state.plan); });
     var chips = document.getElementById('sel-chips'), h = '';
     if (state.plan) h += '<span class="s p">Plan ' + state.plan + '</span>';
-    h += '<span class="s p">Pago ' + state.pago + (state.pago === 'anual' ? ' (2 meses gratis)' : '') + '</span>';
+    h += '<span class="s p">Pago ' + state.pago + (state.pago === 'anual' ? ' (-10%)' : '') + '</span>';
     names.forEach(function (n) { h += '<span class="s">' + n + '</span>'; });
     if (names.length || state.plan) h += '<span class="s">' + (state.users === 500 ? '500+' : state.users) + ' empleados en nómina</span>';
     chips.innerHTML = (names.length || state.plan) ? h : '<span class="muted">Aún no eliges módulos ni plan.</span>';
