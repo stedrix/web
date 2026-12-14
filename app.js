@@ -169,7 +169,7 @@
     if (state.plan) h += '<span class="s p">Plan ' + state.plan + '</span>';
     h += '<span class="s p">Pago ' + state.pago + (state.pago === 'anual' ? ' (2 meses gratis)' : '') + '</span>';
     names.forEach(function (n) { h += '<span class="s">' + n + '</span>'; });
-    if (names.length || state.plan) h += '<span class="s">' + (state.users === 500 ? '500+' : state.users) + ' empleados</span>';
+    if (names.length || state.plan) h += '<span class="s">' + (state.users === 500 ? '500+' : state.users) + ' empleados en nómina</span>';
     chips.innerHTML = (names.length || state.plan) ? h : '<span class="muted">Aún no eliges módulos ni plan.</span>';
   }
   render();
@@ -180,7 +180,7 @@
     e.preventDefault();
     var names = Object.keys(state.sel).map(function (k) { return state.sel[k]; });
     var body = 'Nombre: ' + form.nombre.value + '\nEmpresa: ' + form.empresa.value + '\nCorreo: ' + form.correo.value + '\nTeléfono: ' + form.telefono.value +
-      '\n\nPlan: ' + planName() + (state.plan ? '' : ' (sugerido)') + '\nPago: ' + state.pago + '\nEmpleados: ' + (state.users === 500 ? '500+' : state.users) +
+      '\n\nPlan: ' + planName() + (state.plan ? '' : ' (sugerido)') + '\nPago: ' + state.pago + '\nEmpleados en nómina: ' + (state.users === 500 ? '500+' : state.users) +
       '\nMódulos: ' + (names.length ? names.join(', ') : 'por definir') + '\n\n' + form.mensaje.value;
     location.href = 'mailto:info@stedrix.com?subject=' + encodeURIComponent('Solicitud de demostración · ' + form.empresa.value) + '&body=' + encodeURIComponent(body);
     form.hidden = true; ok.hidden = false; ok.focus();
