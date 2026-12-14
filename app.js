@@ -110,7 +110,7 @@
     { id: 'rest', cat: 'comercial', name: 'Restaurante', desc: 'Mesas, comandas por estación y cuentas divididas.' },
     { id: 'grupo', cat: 'comercial', name: 'Varias empresas', desc: 'Cada RNC con su contabilidad y usuarios, en un solo acceso.' }
   ];
-  var state = { sel: {}, users: 10, plan: null, pago: 'mensual' };
+  var state = { sel: {}, users: 20, plan: null, pago: 'mensual' };
   var grid = document.getElementById('mod-grid'), mbtn = {};
   mods.forEach(function (m) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'mod'; b.setAttribute('aria-pressed', 'false'); b.dataset.cat = m.cat;
@@ -133,8 +133,8 @@
 
   function suggested() {
     var n = Object.keys(state.sel).length;
-    if (state.sel.grupo || n > 7 || state.users > 40) return 'Corporativo';
-    if (n > 3 || state.users > 10 || state.sel.prod || state.sel.calidad || state.sel.mant) return 'Profesional Crecimiento';
+    if (state.sel.grupo || n > 7 || state.users > 150) return 'Corporativo';
+    if (n > 3 || state.users > 30 || state.sel.prod || state.sel.calidad || state.sel.mant) return 'Profesional Crecimiento';
     return 'Esencial PyME';
   }
   function planName() { return state.plan || suggested(); }
@@ -161,15 +161,15 @@
     var list = document.getElementById('sim-list');
     list.innerHTML = names.length ? names.map(function (n) { return '<li>' + n + '</li>'; }).join('') : '<li class="muted">Toca un módulo para agregarlo.</li>';
     document.getElementById('sim-count').textContent = names.length + (names.length === 1 ? ' módulo' : ' módulos');
-    document.getElementById('sim-users-v').textContent = state.users === 100 ? '100+' : state.users;
+    document.getElementById('sim-users-v').textContent = state.users === 500 ? '500+' : state.users;
     document.getElementById('sim-plan').textContent = planName();
-    document.querySelectorAll('[data-per]').forEach(function (s) { s.textContent = state.pago === 'anual' ? 'pago anual · 20% de descuento sobre la renta' : 'renta mensual · sin contrato largo'; });
+    document.querySelectorAll('[data-per]').forEach(function (s) { s.textContent = state.pago === 'anual' ? 'pago anual · 2 meses gratis' : 'renta mensual · sin contrato largo'; });
     document.querySelectorAll('.plan').forEach(function (p) { p.classList.toggle('chosen', p.dataset.plan === state.plan); });
     var chips = document.getElementById('sel-chips'), h = '';
     if (state.plan) h += '<span class="s p">Plan ' + state.plan + '</span>';
-    h += '<span class="s p">Pago ' + state.pago + (state.pago === 'anual' ? ' (-20%)' : '') + '</span>';
+    h += '<span class="s p">Pago ' + state.pago + (state.pago === 'anual' ? ' (2 meses gratis)' : '') + '</span>';
     names.forEach(function (n) { h += '<span class="s">' + n + '</span>'; });
-    if (names.length || state.plan) h += '<span class="s">' + (state.users === 100 ? '100+' : state.users) + ' usuarios</span>';
+    if (names.length || state.plan) h += '<span class="s">' + (state.users === 500 ? '500+' : state.users) + ' empleados</span>';
     chips.innerHTML = (names.length || state.plan) ? h : '<span class="muted">Aún no eliges módulos ni plan.</span>';
   }
   render();
@@ -180,7 +180,7 @@
     e.preventDefault();
     var names = Object.keys(state.sel).map(function (k) { return state.sel[k]; });
     var body = 'Nombre: ' + form.nombre.value + '\nEmpresa: ' + form.empresa.value + '\nCorreo: ' + form.correo.value + '\nTeléfono: ' + form.telefono.value +
-      '\n\nPlan: ' + planName() + (state.plan ? '' : ' (sugerido)') + '\nPago: ' + state.pago + '\nUsuarios: ' + (state.users === 100 ? '100+' : state.users) +
+      '\n\nPlan: ' + planName() + (state.plan ? '' : ' (sugerido)') + '\nPago: ' + state.pago + '\nEmpleados: ' + (state.users === 500 ? '500+' : state.users) +
       '\nMódulos: ' + (names.length ? names.join(', ') : 'por definir') + '\n\n' + form.mensaje.value;
     location.href = 'mailto:info@stedrix.com?subject=' + encodeURIComponent('Solicitud de demostración · ' + form.empresa.value) + '&body=' + encodeURIComponent(body);
     form.hidden = true; ok.hidden = false; ok.focus();
